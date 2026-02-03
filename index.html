@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Gestión de Recursos Hídricos</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Este bloque presenta los conceptos básicos de la gestión de los recursos hídricos, su importancia y objetivos principales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Este bloque analiza problemas asociados al uso del agua y la necesidad de una gestión adecuada.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Este bloque aplica la gestión de recursos hídricos a situaciones concretas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Este bloque propone la aplicación concreta de la gestión de recursos hídricos.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Concepto',
+            instruction: 'Explicá qué se entiende por recursos hídricos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('agu')) c++; // agua
+                if (v.includes('disponibil')) c++; // disponibilidad
+                if (v.includes('uso')) c++; // uso
+                if (v.includes('fuent')) c++; // fuentes (extra)
+                if (v.includes('consum')) c++; // consumo (extra)
+                if (v.includes('producc')) c++; // producción (extra)
+                if (v.includes('distint')) c++; // distintas (extra)
+                return c >= 2;
+            },
+            tutor: 'Identificá qué formas de agua son aprovechadas por la sociedad.',
+            explanation: 'Los recursos hídricos son las distintas fuentes de agua disponibles que pueden ser utilizadas por la sociedad para consumo, producción y otros usos.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Definición',
+            instruction: 'Explicá qué se entiende por gestión de los recursos hídricos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('planific')) c++; // planificación
+                if (v.includes('uso')) c++; // uso
+                if (v.includes('control')) c++; // control
+                if (v.includes('accion')) c++; // acciones (extra)
+                if (v.includes('regul')) c++; // regular (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en cómo se organiza y regula el uso del agua.',
+            explanation: 'La gestión de los recursos hídricos es el conjunto de acciones orientadas a planificar, regular y controlar el uso del agua.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Recursos hídricos',
+            title: 'Usos',
+            instruction: 'Marcá usos del agua.',
+            items: [
+                { text: 'Uso recreativo', correct: true },
+                { text: 'Uso ilimitado', correct: false },
+                { text: 'Consumo humano', correct: true },
+                { text: 'Producción agrícola', correct: true }
+            ],
+            tutor: 'Identificá usos reales del agua.',
+            explanation: 'El agua se utiliza para consumo, producción y recreación.'
+        },
+        {
+            type: 'text',
+            badge: 'Agua',
+            title: 'Importancia',
+            instruction: 'Explicá por qué el agua es un recurso esencial.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('vid')) c++; // vida
+                if (v.includes('salud')) c++; // salud
+                if (v.includes('produc')) c++; // productivas
+                if (v.includes('esencial')) c++; // esencial (extra)
+                if (v.includes('permit')) c++; // permite (extra)
+                if (v.includes('sost')) c++; // sostiene (extra)
+                if (v.includes('actividad')) c++; // actividades (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en su rol para la vida y las actividades humanas.',
+            explanation: 'El agua es esencial porque permite la vida, sostiene la salud y posibilita las actividades productivas.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Gestión hídrica',
+            title: 'Objetivo',
+            instruction: 
+                'Completá la frase.<br><br>' +
+                'La gestión de los recursos hídricos busca un uso __________ del agua.',
+            blanks: ['sostenible'],
+            tutor: 'Pensá en cuidar el recurso a largo plazo.',
+            explanation: 'El uso sostenible permite preservar el agua para el futuro.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Disponibilidad',
+            instruction: 'Explicá por qué la disponibilidad de agua no es ilimitada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('escasez')) c++; // escasez
+                if (v.includes('distribucion')) c++; // distribución
+                if (v.includes('limit')) c++; // limitada (extra)
+                if (v.includes('desigual')) c++; // desigual (extra)
+                if (v.includes('contamin')) c++; // contaminación (extra)
+                if (v.includes('sobreuso')) c++; // sobreuso (extra)
+                return c >= 2;
+            },
+            tutor: 'Considerá cantidad y distribución del agua.',
+            explanation: 'La disponibilidad de agua es limitada por su distribución desigual y por los procesos de contaminación y sobreuso.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Factores',
+            instruction: 'Marcá factores que influyen en la gestión del agua.',
+            items: [
+                { text: 'Contaminación', correct: true },
+                { text: 'Desinterés social', correct: false },
+                { text: 'Clima', correct: true },
+                { text: 'Uso humano', correct: true }
+            ],
+            tutor: 'Identificá factores naturales y humanos.',
+            explanation: 'La gestión del agua depende de factores ambientales y sociales.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Finalidad',
+            instruction: 'Explicá la finalidad de la gestión de los recursos hídricos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('equilibri')) c++; // equilibrio
+                if (v.includes('acces')) c++; // acceso
+                if (v.includes('asegur')) c++; // asegurar (extra)
+                if (v.includes('manten')) c++; // mantener (extra)
+                if (v.includes('conserv')) c++; // conservación (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en garantizar agua hoy y mañana.',
+            explanation: 'La finalidad es asegurar el acceso al agua y mantener el equilibrio entre uso y conservación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Recursos hídricos',
+            title: 'Afirmaciones',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La gestión del agua no requiere planificación.', color: 'red' },
+                { text: 'El agua es un recurso limitado.', color: 'green' },
+                { text: 'El uso responsable del agua es necesario.', color: 'green' }
+            ],
+            tutor: 'Evaluá disponibilidad y planificación.',
+            explanation: 'La gestión del agua requiere planificación y responsabilidad.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Síntesis',
+            instruction: 'Explicá brevemente la importancia de gestionar el agua.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('sostenibil')) c++; // sostenibilidad
+                if (v.includes('acces')) c++; // acceso
+                if (v.includes('garantiz')) c++; // garantizar (extra)
+                if (v.includes('disponibil')) c++; // disponibilidad (extra)
+                if (v.includes('gestion')) c++; // gestionar (extra)
+                if (v.includes('uso')) c++; // uso (extra)
+                return c >= 2;
+            },
+            tutor: 'Integrá cuidado y uso.',
+            explanation: 'Gestionar el agua es clave para garantizar su disponibilidad y uso sostenible.'
+        },
+    ],
+
+    // ===================== ANÁLISIS CRÍTICO =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Problemas',
+            instruction: 'Explicá por qué el uso inadecuado del agua genera problemas ambientales.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('sobre')) c++; // sobreuso, sobreexplotación
+                if (v.includes('contamin')) c++; // contaminación
+                if (v.includes('inadecu')) c++; // inadecuado (extra)
+                if (v.includes('afect')) c++; // afectando (extra)
+                if (v.includes('ecosistem')) c++; // ecosistemas (extra)
+                if (v.includes('poblaciones')) c++; // poblaciones (extra)
+                return c >= 2;
+            },
+            tutor: 'Analizá consecuencias del uso sin control.',
+            explanation: 'El uso inadecuado provoca sobreexplotación y contaminación, afectando ecosistemas y poblaciones.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Prevención',
+            instruction: 'Explicá cómo la gestión hídrica previene conflictos por el agua.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('planific')) c++; // planificación
+                if (v.includes('equid')) c++; // equidad, equitativo
+                if (v.includes('regul')) c++; // regular (extra)
+                if (v.includes('acces')) c++; // acceso (extra)
+                if (v.includes('preven')) c++; // previene (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en distribución y control.',
+            explanation: 'La gestión previene conflictos al planificar y regular el acceso equitativo al agua.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Recursos hídricos',
+            title: 'Consecuencias',
+            instruction: 'Marcá consecuencias del uso no sostenible del agua.',
+            items: [
+                { text: 'Conflictos sociales', correct: true },
+                { text: 'Disponibilidad permanente', correct: false },
+                { text: 'Escasez', correct: true }
+            ],
+            tutor: 'Identificá efectos negativos.',
+            explanation: 'El uso no sostenible genera escasez y conflictos.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Rol del Estado',
+            instruction: 'Explicá qué rol cumple el Estado en la gestión del agua.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('regul')) c++; // regulación, regula
+                if (v.includes('control')) c++; // control
+                if (v.includes('planific')) c++; // planifica (extra)
+                if (v.includes('garantiz')) c++; // garantizar (extra)
+                if (v.includes('interes')) c++; // interés (extra)
+                if (v.includes('estado')) c++; // Estado (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en normas y supervisión.',
+            explanation: 'El Estado regula, controla y planifica el uso del agua para garantizar el interés colectivo.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Recursos hídricos',
+            title: 'Distribución',
+            instruction: 
+                'Completá la frase.<br><br>' +
+                'La gestión hídrica busca una distribución __________ del agua.',
+            blanks: ['equitativa'],
+            tutor: 'Pensá en acceso justo.',
+            explanation: 'La distribución equitativa evita conflictos.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Contaminación',
+            instruction: 'Explicá por qué la contaminación del agua es un problema crítico.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('salud')) c++; // salud
+                if (v.includes('ecosistem')) c++; // ecosistemas
+                if (v.includes('afect')) c++; // afecta (extra)
+                if (v.includes('dañ')) c++; // daña (extra)
+                if (v.includes('human')) c++; // humana (extra)
+                if (v.includes('acuat')) c++; // acuáticos (extra)
+                return c >= 2;
+            },
+            tutor: 'Analizá impactos sobre personas y naturaleza.',
+            explanation: 'La contaminación afecta la salud humana y daña los ecosistemas acuáticos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Actores',
+            instruction: 'Marcá actores involucrados en la gestión del agua.',
+            items: [
+                { text: 'Empresas', correct: true },
+                { text: 'Usuarios', correct: true },
+                { text: 'Estado', correct: true }
+            ],
+            tutor: 'Identificá corresponsabilidad.',
+            explanation: 'La gestión del agua involucra a múltiples actores.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Toma de decisiones',
+            instruction: 'Explicá por qué la información es clave en la gestión del agua.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('dat')) c++; // datos
+                if (v.includes('planific')) c++; // planificación
+                if (v.includes('decision')) c++; // decisiones (extra)
+                if (v.includes('adecu')) c++; // adecuadas (extra)
+                if (v.includes('uso')) c++; // uso (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en decidir con evidencia.',
+            explanation: 'La información permite planificar y tomar decisiones adecuadas sobre el uso del agua.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión hídrica',
+            title: 'Evaluación',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La planificación reduce conflictos por el agua.', color: 'green' },
+                { text: 'El agua puede usarse sin límites.', color: 'red' },
+                { text: 'La gestión hídrica protege el recurso.', color: 'green' }
+            ],
+            tutor: 'Evaluá planificación y límites.',
+            explanation: 'La gestión protege y ordena el uso del agua.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Síntesis crítica',
+            instruction: 'Explicá por qué la gestión del agua es un desafío actual.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('escasez')) c++; // escasez
+                if (v.includes('demand')) c++; // demanda
+                if (v.includes('crecient')) c++; // creciente (extra)
+                if (v.includes('limit')) c++; // limitada (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                if (v.includes('disponibil')) c++; // disponibilidad (extra)
+                return c >= 2;
+            },
+            tutor: 'Integrá uso creciente y disponibilidad limitada.',
+            explanation: 'Es un desafío por la creciente demanda y la limitada disponibilidad de agua.'
+        },
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Escenario de uso',
+            instruction: 'Leé la situación y explicá el problema identificado en una región en la que se incrementa el uso de agua para riego sin controles adecuados.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('rieg')) c++; // riego
+                if (v.includes('escasez')) c++; // escasez
+                if (v.includes('reducc')) c++; // reducción (extra)
+                if (v.includes('disponibil')) c++; // disponibilidad (extra)
+                if (v.includes('problem')) c++; // problema (extra)
+                return c >= 2;
+            },
+            tutor: 'Identificá el uso del agua y la consecuencia sobre la disponibilidad.',
+            explanation: 'El problema es la reducción de la disponibilidad de agua.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión hídrica',
+            title: 'Conductas',
+            instruction: 'Indicá si las conductas son correctas o incorrectas.',
+            items: [
+                { text: 'Considerar otros usos del agua.', color: 'green' },
+                { text: 'Usar agua sin control para riego.', color: 'red' },
+                { text: 'Regular el uso de agua.', color: 'green' }
+            ],
+            tutor: 'Evaluá control y equidad.',
+            explanation: 'El control asegura un uso equitativo del agua.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Intervención',
+            instruction: 'Explicá qué tipo de intervención de gestión es necesaria para planificar y limitar el uso del agua para riego.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('regul')) c++; // regulación, regulatoria
+                if (v.includes('planific')) c++; // planificación
+                if (v.includes('limit')) c++; // limitar (extra)
+                if (v.includes('us')) c++; // uso (extra)
+                if (v.includes('intervenc')) c++; // intervención (extra)
+                if (v.includes('riego')) c++; // riego (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en medidas de control.',
+            explanation: 'Es necesaria una intervención regulatoria que planifique y limite el uso del agua para riego.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Medidas',
+            instruction: 'Marcá medidas adecuadas para evitar escasez del recurso hídrico.',
+            items: [
+                { text: 'Planificación del uso', correct: true },
+                { text: 'Ausencia de regulación', correct: false },
+                { text: 'Control del riego', correct: true }
+            ],
+            tutor: 'Identificá medidas preventivas.',
+            explanation: 'Las medidas preventivas evitan la escasez.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Resultado esperado',
+            instruction: 'Explicá el resultado esperado tras aplicar medidas de gestión hídrica.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('equilibri')) c++; // equilibrio
+                if (v.includes('disponibil')) c++; // disponibilidad
+                if (v.includes('recuper')) c++; // recuperar (extra)
+                if (v.includes('asegur')) c++; // asegurar (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en distribución equilibrada.',
+            explanation: 'Se espera recuperar el equilibrio y asegurar la disponibilidad de agua para todos los usos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión hídrica',
+            title: 'Evaluación',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La regulación mejora la disponibilidad.', color: 'green' },
+                { text: 'El riego intensivo no afecta al recurso.', color: 'red' },
+                { text: 'La planificación reduce impactos.', color: 'green' }
+            ],
+            tutor: 'Evaluá regulación y planificación.',
+            explanation: 'La planificación protege el recurso hídrico.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Actores involucrados',
+            instruction: 'Explicá quiénes intervienen en la gestión de los recursos hídricos y qué rol cumple cada uno.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('estad')) c++; // Estado
+                if (v.includes('usuari')) c++; // usuarios
+                if (v.includes('regul')) c++; // regula (extra)
+                if (v.includes('control')) c++; // controla (extra)
+                if (v.includes('utiliz')) c++; // utiliza (extra)
+                if (v.includes('agua')) c++; // agua (extra)
+                return c >= 2;
+            },
+            tutor: 'Identificá quién establece las normas y quién utiliza el recurso en las distintas actividades.',
+            explanation: 'Intervienen el Estado, que regula y controla el uso del agua, y los usuarios, que son responsables de utilizar el recurso de manera adecuada.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Principios',
+            instruction: 'Marcá principios aplicables a la gestión del agua.',
+            items: [
+                { text: 'Sostenibilidad', correct: true },
+                { text: 'Uso ilimitado', correct: false },
+                { text: 'Uso equitativo', correct: true }
+            ],
+            tutor: 'Identificá criterios de gestión.',
+            explanation: 'La gestión hídrica se basa en equidad y sostenibilidad.'
+        },
+        {
+            type: 'text',
+            badge: 'Recursos hídricos',
+            title: 'Evaluación final',
+            instruction: 'Explicá el impacto a largo plazo de una gestión hídrica adecuada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('preserv')) c++; // preservación
+                if (v.includes('acces')) c++; // acceso
+                if (v.includes('garantiz')) c++; // garantiza (extra)
+                if (v.includes('futur')) c++; // futuro (extra)
+                if (v.includes('recurs')) c++; // recurso (extra)
+                if (v.includes('hidri')) c++; // hídrica (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en futuro del recurso.',
+            explanation: 'Una gestión adecuada preserva el recurso y garantiza el acceso futuro al agua.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Recursos hídricos',
+            title: 'Cierre',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La gestión hídrica asegura sostenibilidad.', color: 'green' },
+                { text: 'El agua es inagotable.', color: 'red' },
+                { text: 'La planificación es necesaria.', color: 'green' }
+            ],
+            tutor: 'Evaluá sostenibilidad y planificación.',
+            explanation: 'La gestión hídrica es clave para la sostenibilidad.'
+        },
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Acciones prácticas',
+            instruction: 'Marcá acciones propias de la gestión del agua.',
+            items: [
+                { text: 'Monitorear consumo', correct: true },
+                { text: 'Ignorar datos', correct: false },
+                { text: 'Regular usos', correct: true }
+            ],
+            tutor: 'Identificá acciones de control.',
+            explanation: 'El monitoreo y la regulación mejoran la gestión.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Aplicación',
+            instruction: '¿Cómo se aplica la gestión hídrica en una región?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('planific')) c++; // planificación
+                if (v.includes('control')) c++; // control
+                if (v.includes('participacion')) c++; // participación (extra)
+                if (v.includes('usuari')) c++; // usuarios (extra)
+                if (v.includes('us')) c++; // uso (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en políticas y acciones concretas.',
+            explanation: 'Se aplica mediante planificación del uso, controles y participación de los usuarios.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Gestión hídrica',
+            title: 'Práctica',
+            instruction: 
+                'Completá la frase.<br><br>' +
+                'La gestión hídrica busca evitar la __________ del recurso.',
+            blanks: ['escasez'],
+            tutor: 'Pensá en falta de agua.',
+            explanation: 'Evitar la escasez es un objetivo central.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión hídrica',
+            title: 'Control',
+            instruction: 'Indicá si las acciones son correctas o incorrectas.',
+            items: [
+                { text: 'Usar agua sin regulación.', color: 'red' },
+                { text: 'Controlar el consumo de agua.', color: 'green' },
+                { text: 'Planificar el uso del recurso.', color: 'green' }
+            ],
+            tutor: 'Evaluá control y planificación.',
+            explanation: 'El control permite un uso sostenible.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Beneficios',
+            instruction: '¿Qué beneficios genera una buena gestión del agua?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('sostenibil')) c++; // sostenibilidad
+                if (v.includes('acces')) c++; // acceso
+                if (v.includes('equitativ')) c++; // equitativo (extra)
+                if (v.includes('preserv')) c++; // preservación (extra)
+                if (v.includes('gener')) c++; // genera (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en efectos positivos.',
+            explanation: 'Genera sostenibilidad, acceso equitativo y preservación del recurso.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Resultados',
+            instruction: 'Marcá resultados de una gestión adecuada del agua.',
+            items: [
+                { text: 'Menor escasez', correct: true },
+                { text: 'Conflictos', correct: false },
+                { text: 'Uso responsable', correct: true }
+            ],
+            tutor: 'Identificá efectos positivos.',
+            explanation: 'La buena gestión reduce escasez y promueve uso responsable.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Evaluación',
+            instruction: '¿Por qué es importante evaluar la gestión del agua?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('evalua')) c++; // evaluación
+                if (v.includes('seguimient')) c++; // seguimiento
+                if (v.includes('correg')) c++; // corregir (extra)
+                if (v.includes('desvi')) c++; // desvíos (extra)
+                if (v.includes('decision')) c++; // decisiones (extra)
+                if (v.includes('sostenibil')) c++; // sostenibilidad (extra)
+                if (v.includes('recurso')) c++; // recurso (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en corregir desvíos.',
+            explanation: 'La evaluación permite mejorar decisiones y asegurar la sostenibilidad del recurso.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión hídrica',
+            title: 'Seguimiento',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'No es necesario evaluar el uso del agua.', color: 'red' },
+                { text: 'El seguimiento mejora la gestión.', color: 'green' },
+                { text: 'La información fortalece decisiones.', color: 'green' }
+            ],
+            tutor: 'Evaluá seguimiento y datos.',
+            explanation: 'El seguimiento fortalece la gestión hídrica.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión hídrica',
+            title: 'Responsabilidad',
+            instruction: 'Explicá quiénes son responsables de la gestión del agua.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('estad')) c++; // Estado
+                if (v.includes('usuari')) c++; // usuarios
+                if (v.includes('compart')) c++; // compartida (extra)
+                if (v.includes('regul')) c++; // regulador (extra)
+                if (v.includes('recurs')) c++; // recurso (extra)
+                return c >= 2;
+            },
+            tutor: 'Identificá roles de regulación y uso.',
+            explanation: 'La responsabilidad es compartida entre el Estado como regulador y los usuarios del recurso.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión hídrica',
+            title: 'Síntesis práctica',
+            instruction: 'Marcá ideas clave de la gestión de recursos hídricos.',
+            items: [
+                { text: 'Uso sostenible', correct: true },
+                { text: 'Descontrol', correct: false },
+                { text: 'Planificación', correct: true }
+            ],
+            tutor: 'Identificá principios centrales.',
+            explanation: 'La gestión hídrica se basa en sostenibilidad y planificación.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
